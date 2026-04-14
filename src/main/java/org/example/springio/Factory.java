@@ -26,9 +26,6 @@ public class Factory {
     @Column(name = "map_y", nullable = false)
     private Integer mapY;
 
-    @Column(name = "pollution_rating", nullable = false, precision = 8, scale = 2)
-    private BigDecimal pollutionRating;
-
     @Column(name = "power_budget_kw", nullable = false)
     private Integer powerBudgetKw;
 
@@ -73,14 +70,6 @@ public class Factory {
 
     public void setMapY(Integer mapY) {
         this.mapY = mapY;
-    }
-
-    public BigDecimal getPollutionRating() {
-        return pollutionRating;
-    }
-
-    public void setPollutionRating(BigDecimal pollutionRating) {
-        this.pollutionRating = pollutionRating;
     }
 
     public Integer getPowerBudgetKw() {
