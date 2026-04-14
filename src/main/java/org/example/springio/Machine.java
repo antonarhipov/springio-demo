@@ -29,6 +29,10 @@ public class Machine {
     @JoinColumn(name = "assigned_recipe_id")
     private Recipe assignedRecipe;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 50)
+    private MachineStatus status = MachineStatus.ACTIVE;
+
     public Long getId() {
         return id;
     }
@@ -75,6 +79,14 @@ public class Machine {
 
     public void setAssignedRecipe(Recipe assignedRecipe) {
         this.assignedRecipe = assignedRecipe;
+    }
+
+    public MachineStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(MachineStatus status) {
+        this.status = status;
     }
 
 }
