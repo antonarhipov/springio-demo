@@ -113,6 +113,8 @@
                     <url>jdbc:postgresql://localhost:5432/mydatabase</url>
                     <user>myuser</user>
                     <password>secret</password>
+                    <baselineOnMigrate>true</baselineOnMigrate>
+                    <baselineVersion>2</baselineVersion>
                 </configuration>
                 <dependencies>
                     <dependency>
