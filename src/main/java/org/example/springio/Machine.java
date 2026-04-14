@@ -22,8 +22,8 @@ public class Machine {
     @Column(name = "tier", nullable = false)
     private Integer tier;
 
-    @Column(name = "crafting_speed", nullable = false, precision = 4, scale = 2)
-    private BigDecimal craftingSpeed;
+    @Column(name = "speed_multipler", nullable = false, precision = 4, scale = 2)
+    private BigDecimal speedMultiplier;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "assigned_recipe_id")
@@ -65,12 +65,12 @@ public class Machine {
         this.tier = tier;
     }
 
-    public BigDecimal getCraftingSpeed() {
-        return craftingSpeed;
+    public BigDecimal getSpeedMultiplier() {
+        return speedMultiplier;
     }
 
-    public void setCraftingSpeed(BigDecimal craftingSpeed) {
-        this.craftingSpeed = craftingSpeed;
+    public void setSpeedMultiplier(BigDecimal craftingSpeed) {
+        this.speedMultiplier = craftingSpeed;
     }
 
     public Recipe getAssignedRecipe() {
