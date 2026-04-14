@@ -32,7 +32,7 @@ class Runner implements CommandLineRunner {
         List<Factory> main = factoryRepository.find("main%");
         Factory factory = main.getFirst();
         factory.getMachines().forEach(machine -> {
-            System.out.println("Machine: " + machine.getId() + " " + machine.getMachineType());
+            System.out.println("Machine: " + machine.getId() + " " + machine.getMachineType() + " " + machine.getStatus());
         });
     }
 }
