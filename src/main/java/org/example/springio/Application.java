@@ -29,7 +29,7 @@ class Runner implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) throws Exception {
-        List<Factory> main = factoryRepository.find("main%");
+        List<Factory> main = factoryRepository.findSimilar("main%");
         Factory factory = main.getFirst();
         factory.getMachines().forEach(machine -> {
             System.out.println("Machine: " + machine.getId() + " " + machine.getMachineType() + " " + machine.getStatus());
