@@ -4,8 +4,6 @@ package org.example.springio;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/research")
 public class ResearchLabController {
@@ -13,11 +11,14 @@ public class ResearchLabController {
     private final ChatClient chatClient;
     private final FactoryRepository factoryRepo;
     private final ResearchFindingRepository findingRepo;
+    private final ResearchLabService researchLabService;
+    private final ResearchFindingMapper researchFindingMapper;
 
     public ResearchLabController(
             ChatClient.Builder builder,
             FactoryRepository factoryRepo,
-            ResearchFindingRepository findingRepo) {
+            ResearchFindingRepository findingRepo, ResearchLabService researchLabService,
+            ResearchFindingMapper researchFindingMapper) {
         this.factoryRepo = factoryRepo;
         this.findingRepo = findingRepo;
         this.chatClient = builder
@@ -40,6 +41,8 @@ public class ResearchLabController {
                         "getRecipeDetail", "listRecipes",
                         "getIdleMachines")
                 .build();
+        this.researchLabService = researchLabService;
+        this.researchFindingMapper = researchFindingMapper;
     }
 
     public record AnalysisRequest(Long factoryId, String question) {}
@@ -61,9 +64,8 @@ public class ResearchLabController {
     }
 
     @GetMapping("/findings/{factoryId}")
-    public List<ResearchFinding> getFindings(
+    public ResearchFindingDto getFindings(
             @PathVariable Long factoryId) {
-        return findingRepo
-                .findByFactoryIdOrderByCreatedAtDesc(factoryId);
+        return researchFindingMapper.toDto(researchLabService.getFindingForFactory(factoryId).getFirst());
     }
 }
